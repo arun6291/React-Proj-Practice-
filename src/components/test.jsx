@@ -1,6 +1,8 @@
-import React, { use } from "react";
-import { useState, useEffect } from "react";
+import React, { Suspense, use } from "react";
+import { useState, useEffect, useReducer } from "react";
 import Child from "./child";
+import { useRef, forwardRef, useImperativeHandle } from "react";
+
 
 
 function CounterData() {
@@ -284,6 +286,101 @@ function CounterData() {
     //         )}
     //     </div>
     // )
+
+
+
+    // const CustomInput = forwardRef((props, ref) => {
+    //     const internalRef = useRef();
+
+    //     useImperativeHandle(ref, () => ({
+    //         focus: () => {
+    //             internalRef.current.focus();
+    //         },
+    //         clear: () => {
+    //             internalRef.current.value = "";
+    //         }
+    //     }));
+
+    //     return <input ref={internalRef} />;
+    // });
+
+    // function Parent() {
+    //     const inputRef = useRef();
+
+    //     return (
+    //         <>
+    //             <CustomInput ref={inputRef} />
+    //             <button onClick={() => inputRef.current.focus()}>
+    //                 Focus
+    //             </button>
+    //             <button onClick={() => inputRef.current.clear()}>
+    //                 Clear
+    //             </button>
+    //         </>
+    //     );
+    // }
+
+
+    // function HandleApp() {
+    //     const user = 'arun';
+
+    //     return <Parent user={user} />
+    // }
+
+    // function Parent({ user }) {
+    //     return <Child user={user} />
+    // }
+
+    // function Child({ user }) {
+    //     return <GrandChild user={user} />
+    // }
+
+    // function GrandChild({ user }) {
+    //     return <h2>{user}</h2>
+    // }
+
+
+    // return <HandleApp />
+
+    // const user = 'arun';
+
+    // return (
+    //     <UserContext.Provider value={user}>
+    //         <Parent />
+    //     </UserContext.Provider>
+    // )
+
+
+    // const Child = React.memo(function ({ name }) {
+    //     console.log('child is not re-render now');
+    //     return <h4>{name}</h4>
+    // })
+
+    // function Parent() {
+    //     const [count, setCount] = useState(0);
+
+    //     return (
+    //         <div>
+    //             <button onClick={() => setCount(count + 1)}>INC</button>
+    //             <Child name='Arun' />
+    //         </div>
+    //     )
+    // }const Checkout = React.lazy(() => import(''))
+
+    // return <Parent />
+
+
+    // const Profile = React.lazy(() => import('./Profile'));
+
+    // return (
+    //     <Suspense fallback={<div>Loading Profile</div>}>
+    //         <Profile />
+    //     </Suspense>
+    // )
 }
 
+
+
+
 export default CounterData;
+
